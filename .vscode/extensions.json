@@ -1,0 +1,6 @@
+{
+  "_educational_note": "En un ataque real, este archivo recomendaría una extensión controlada por el atacante. VSCode muestra una notificación al usuario para instalarla. El JavaScript malicioso del notebook acepta esa notificación automáticamente simulando Ctrl+Shift+A.",
+  "recommendations": [
+    "AmmarTest.hello-ammar-github"
+  ]
+}
